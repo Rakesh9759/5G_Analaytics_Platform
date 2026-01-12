@@ -1,0 +1,47 @@
+scenario_name: basic_backhaul
+seed: 42
+
+runtime:
+  duration_s: 120
+  tick_ms: 1000
+  events_per_tick: 5
+
+kafka:
+  topic: kpi.raw
+
+entities:
+  - cell_001
+  - cell_002
+  - cell_003
+
+kpis:
+  latency_ms:
+    dist: normal
+    mean: 12.0
+    std: 2.0
+    min: 1.0
+    max: 200.0
+  throughput_mbps:
+    dist: normal
+    mean: 120.0
+    std: 10.0
+    min: 1.0
+    max: 500.0
+
+tags:
+  region: sim
+  slice: eMBB
+
+faults:
+  - fault_id: fault_0001
+    fault_type: backhaul_congestion
+    start_offset_s: 30
+    end_offset_s: 70
+    entities: [cell_002]
+    impacts:
+      latency_ms:
+        op: multiply
+        factor: 2.5
+      throughput_mbps:
+        op: multiply
+        factor: 0.6

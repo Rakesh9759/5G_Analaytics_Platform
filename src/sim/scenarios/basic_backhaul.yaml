@@ -1,0 +1,10 @@
+faults:
+  - fault_type: backhaul_congestion
+    severity: medium
+    impacted_kpis: [latency_ms, throughput_mbps]
+    duration_seconds: 180
+    every_seconds: 900
+    count: 2
+    target_entities: [cell_002]
+    meta:
+      link: backhaul_1
